@@ -19,5 +19,23 @@ def cadastrar_curso():
             session.rollback()
             print (f"Ocorreu um erro: {erro}")
 
-cadastrar_curso()
+#cadastrar_curso()
+
 # Cadastrar um aluno no curso.
+def cadastrar_aluno():
+    with Session() as session:
+        try:
+            nome_aluno = input("Digite o nome do aluno:").capitalize()
+            idade = int(input("Digite a idade do aluno:"))
+            curso_id = int(input("Digite o ID do curso:"))
+
+            aluno = Aluno(nome=nome_aluno, idade=idade, curso_id=curso_id)
+            session.add(aluno)
+            session.commit()
+            print(f"Aluno cadastrado com sucesso!")
+
+        except Exception as erro:
+            session.rollback()
+            print (f"Ocorreu um erro: {erro}")
+
+cadastrar_aluno()
