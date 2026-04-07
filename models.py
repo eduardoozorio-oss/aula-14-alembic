@@ -1,23 +1,24 @@
 # models é o arquivo onde fica as classes
-from sqlalchemy import create_engine, Column, Integer, ForeignKey
+from sqlalchemy import create_engine, Column, Integer, ForeignKey, String
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 
-base = declarative_base()
+Base = declarative_base()
 
-engine = create_engine("slite:///escola.db")
+engine = create_engine("sqlite:///escola.db")
 
-Session = sessionmaker(bind=engie)
+Session = sessionmaker(bind=engine)
 
 #Tabelas Curso a Alunos (1:N)
 
 class Curso(Base):
     __tablename__ = "cursos"
 
-    id = Colum(Interger, primary_Key=True, autoincrement=True)
+    id = Column(Integer, primary_key=True, autoincrement=True)
     nome = Column(String(100), nullable=False)
-    carga_horaria = Column(Integer, nullable=false)
+    carga_horaria = Column(Integer, nullable=False)
+    descricao = Column(String(150))
 
-    alunos = relationship("Aluno", back_populates=("curso"))
+    alunos = relationship("Aluno", back_populates="curso")
 
     def __repr__(self):
         return f"Curso = id: {self.id} - nome {self.nome} - carga Hóraria: {self.carga_roraria}"
@@ -26,9 +27,9 @@ class Curso(Base):
 class Aluno(Base):
     __tablename__ = "alunos"
 
-    id = Colum(Interger, primary_Key=True, autoincrement=True)
+    id = Column(Integer, primary_key=True, autoincrement=True)
     nome = Column(String(100), nullable=False)
-    email = Column(Integer, unique=false)
+    email = Column(Integer, unique=True)
 
     curso_id = Column(Integer, ForeignKey("cursos.id"))
 

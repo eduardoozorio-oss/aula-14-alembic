@@ -21,3 +21,18 @@
 
 # abre o arquivo
 # alembic/env.py
+# Import a Base no arquivo 
+# 
+
+
+
+
+
+# conectando o alembic ao sqlalchemy
+# ----------------------------------------------
+
+# python -m alembic revision --autogenerate -m "add coluna descricao"
+# depois de rodar o comando
+
+# para executar as alterações no banco rode o comando:
+# python -m alembic upgrade head
